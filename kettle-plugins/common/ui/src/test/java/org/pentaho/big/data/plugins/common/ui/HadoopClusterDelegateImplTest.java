@@ -37,7 +37,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.mockito.Matchers.any;
@@ -169,6 +171,29 @@ public class HadoopClusterDelegateImplTest {
   }
 
   @Test
+  public void testDupeNamedClusterNullShimIdentifier() throws MetaStoreException {
+    NamedClusterDialogImpl namedClusterDialog = mock( NamedClusterDialogImpl.class );
+    NamedCluster clonedNamedCluster = mock( NamedCluster.class );
+    DelegatingMetaStore spoonMetastore = mock( DelegatingMetaStore.class );
+    XmlMetaStore xmlMetaStore = mock( XmlMetaStore.class );
+    when( spoon.getMetaStore() ).thenReturn( spoonMetastore );
+    when( spoonMetastore.getActiveMetaStore() ).thenReturn( xmlMetaStore );
+    when( namedCluster.clone() ).thenReturn( clonedNamedCluster );
+    when( namedCluster.getShimIdentifier() ).thenReturn( null );
+    when( clonedNamedCluster.getShimIdentifier() ).thenReturn( null );
+    when( commonDialogFactory
+      .createNamedClusterDialog( shell, namedClusterService, runtimeTestActionService, runtimeTester,
+        clonedNamedCluster ) ).thenReturn( namedClusterDialog );
+    when( namedClusterDialog.open() ).thenReturn( "newName" );
+
+    hadoopClusterDelegate.dupeNamedCluster( null, namedCluster, shell );
+
+    verify( namedClusterService ).create( clonedNamedCluster, spoonMetastore );
+    verify( commonDialogFactory, never() ).createErrorDialog( any(), any(), any(), any() );
+    verify( spoon ).refreshTree( HadoopClusterDelegateImpl.STRING_NAMED_CLUSTERS );
+  }
+
+  @Test
   public void testDelNamedCluster() throws MetaStoreException {
     when( namedClusterService.read( namedClusterName, metaStore ) ).thenReturn( namedCluster );
     hadoopClusterDelegate.delNamedCluster( metaStore, namedCluster );
@@ -237,6 +262,61 @@ public class HadoopClusterDelegateImplTest {
     verify( namedClusterDialog ).setNewClusterCheck( false );
     verify( spoon ).refreshTree( HadoopClusterDelegateImpl.STRING_NAMED_CLUSTERS );
     verify( namedClusterService ).create( clonedNamedCluster, spoonMetastore );
+  }
+
+  @Test
+  public void testEditNamedClusterNullShimIdentifier() throws MetaStoreException {
+    DelegatingMetaStore spoonMetastore = mock( DelegatingMetaStore.class );
+    when( spoon.getMetaStore() ).thenReturn( spoonMetastore );
+
+    NamedClusterDialogImpl namedClusterDialog = mock( NamedClusterDialogImpl.class );
+    NamedCluster clonedNamedCluster = mock( NamedCluster.class );
+    when( namedClusterService.read( namedClusterName, spoonMetastore ) ).thenReturn( namedCluster );
+    when( namedCluster.clone() ).thenReturn( clonedNamedCluster );
+    when( namedCluster.getShimIdentifier() ).thenReturn( null );
+    when( commonDialogFactory
+      .createNamedClusterDialog( shell, namedClusterService, runtimeTestActionService, runtimeTester,
+        clonedNamedCluster ) ).thenReturn( namedClusterDialog );
+    String clonedName = "clonedName";
+    when( clonedNamedCluster.getName() ).thenReturn( clonedName );
+    when( clonedNamedCluster.getShimIdentifier() ).thenReturn( null );
+    when( namedClusterDialog.open() ).thenReturn( clonedName );
+    when( namedClusterDialog.getNamedCluster() ).thenReturn( clonedNamedCluster );
+
+    assertEquals( clonedName, hadoopClusterDelegate.editNamedCluster( null, namedCluster, shell ) );
+
+    verify( namedClusterService ).create( clonedNamedCluster, spoonMetastore );
+    verify( commonDialogFactory, never() ).createErrorDialog( any(), any(), any(), any() );
+    verify( spoon ).refreshTree( HadoopClusterDelegateImpl.STRING_NAMED_CLUSTERS );
+  }
+
+  @Test
+  public void testEditNamedClusterNullShimToExplicitShimWithoutRenaming() throws Exception {
+    NamedClusterDialogImpl namedClusterDialog = mock( NamedClusterDialogImpl.class );
+    NamedCluster clonedNamedCluster = mock( NamedCluster.class );
+    when( namedCluster.clone() ).thenReturn( clonedNamedCluster );
+    when( namedCluster.getShimIdentifier() ).thenReturn( null );
+    when( clonedNamedCluster.getName() ).thenReturn( namedClusterName );
+    when( clonedNamedCluster.getShimIdentifier() ).thenReturn( "apache" );
+    when( commonDialogFactory
+      .createNamedClusterDialog( shell, namedClusterService, runtimeTestActionService, runtimeTester,
+        clonedNamedCluster ) ).thenReturn( namedClusterDialog );
+    when( namedClusterDialog.open() ).thenReturn( namedClusterName );
+    when( namedClusterDialog.getNamedCluster() ).thenReturn( clonedNamedCluster );
+    Path clusterConfigDirectory = tempDirectoryName.resolve(
+      ".pentaho/metastore/pentaho/NamedCluster/Configs/" + namedClusterName );
+    Path configProperties = clusterConfigDirectory.resolve( "config.properties" );
+    assertFalse( Files.exists( configProperties ) );
+
+    assertEquals( namedClusterName, hadoopClusterDelegate.editNamedCluster( metaStore, namedCluster, shell ) );
+
+    assertArrayEquals(
+      Files.readAllBytes( Paths.get( getClass().getResource( "/apachesampleconfig.properties" ).toURI() ) ),
+      Files.readAllBytes( configProperties ) );
+    assertFalse( Files.exists( clusterConfigDirectory.resolve( "old-config.bak" ) ) );
+    verify( namedClusterService ).create( clonedNamedCluster, metaStore );
+    verify( namedClusterService, never() ).delete( any(), any() );
+    verify( commonDialogFactory, never() ).createErrorDialog( any(), any(), any(), any() );
   }
 
   @Test
