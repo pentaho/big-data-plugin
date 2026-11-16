@@ -610,7 +610,8 @@ public class BigDataCEServiceInitializerImpl implements BigDataServicesInitializ
 
       if ( availableHbaseOptions.contains( "hbase" ) ) {
         logger.debug( "Adding 'hbase' factory." );
-        HBaseServiceFactory hBaseServiceFactory = new HBaseServiceFactory( hBaseShim );
+        HBaseServiceFactory hBaseServiceFactory =
+          new HBaseServiceFactory( hBaseShim, hadoopShim.getShimIdentifier().getId() );
         namedClusterServiceLocator.factoryAdded( hBaseServiceFactory, hBaseServiceFactoryMap );
       }
     } else {
