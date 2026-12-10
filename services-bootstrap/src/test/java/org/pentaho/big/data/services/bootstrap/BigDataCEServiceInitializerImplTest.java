@@ -12,6 +12,7 @@
 
 package org.pentaho.big.data.services.bootstrap;
 
+import com.pentaho.big.data.bundles.impl.shim.hbase.HBaseServiceFactory;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Ignore;
@@ -19,12 +20,14 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.MockedStatic;
+import org.mockito.MockedConstruction;
 import org.mockito.Mockito;
 import org.mockito.junit.MockitoJUnitRunner;
 import org.pentaho.big.data.hadoop.bootstrap.HadoopConfigurationBootstrap;
 import org.pentaho.big.data.api.jdbc.impl.JdbcUrlParserImpl;
 import org.pentaho.big.data.api.jdbc.impl.DriverLocatorImpl;
 import org.pentaho.big.data.impl.cluster.NamedClusterManager;
+import org.pentaho.big.data.api.cluster.service.locator.impl.NamedClusterServiceLocatorImpl;
 import org.pentaho.hadoop.shim.HadoopConfiguration;
 import org.pentaho.hadoop.shim.HadoopConfigurationLocator;
 import org.pentaho.hadoop.shim.api.ConfigurationException;
@@ -268,16 +271,22 @@ public class BigDataCEServiceInitializerImplTest {
   }
 
   @Test
-  @Ignore("CE version does not implement HBase service registration")
   public void testInitializeHBaseServices_WithHBase() throws Exception {
     List<String> shimAvailableServices = Arrays.asList( "hbase" );
     List<String> hbaseOptions = Arrays.asList( "hbase" );
 
-    when( hadoopShim.getAvailableServices() ).thenReturn( shimAvailableServices );
     when( hadoopShim.getServiceOptions( "hbase" ) ).thenReturn( hbaseOptions );
 
-    // Should not throw exception
-    initializer.initializeHBaseServices( hadoopShim, shimAvailableServices, null, null );
+    NamedClusterServiceLocatorImpl serviceLocator = mock( NamedClusterServiceLocatorImpl.class );
+    try ( MockedConstruction<HBaseServiceFactory> factories = Mockito.mockConstruction(
+      HBaseServiceFactory.class, ( factory, context ) -> {
+        assertEquals( "test-shim", context.arguments().get( 1 ) );
+      } ) ) {
+      initializer.initializeHBaseServices( hadoopShim, shimAvailableServices, null, serviceLocator );
+      assertEquals( 1, factories.constructed().size() );
+      verify( serviceLocator ).factoryAdded( eq( factories.constructed().get( 0 ) ),
+        argThat( properties -> "test-shim".equals( properties.get( "shim" ) ) ) );
+    }
   }
 
   @Test
