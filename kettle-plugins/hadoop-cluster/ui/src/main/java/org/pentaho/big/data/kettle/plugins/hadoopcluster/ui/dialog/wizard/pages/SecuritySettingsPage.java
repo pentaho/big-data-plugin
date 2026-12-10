@@ -162,7 +162,7 @@ public class SecuritySettingsPage extends WizardPage {
       securityType = NamedClusterSecurityType.KNOX;
     }
     knoxButton.setVisible(
-      model.getShimVendor().equals( "Cloudera" ) || model.getShimVendor().equals( "Hortonworks" ) );
+      "Cloudera".equals( model.getShimVendor() ) || "Hortonworks".equals( model.getShimVendor() ) );
   }
 
   public NamedClusterSecurityType getSecurityType() {
