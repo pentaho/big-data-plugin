@@ -321,9 +321,9 @@
       <version>10k</version>
     </dependency>
     <dependency>
-      <groupId>javadbf</groupId>
+      <groupId>com.github.albfernandez</groupId>
       <artifactId>javadbf</artifactId>
-      <version>20081125</version>
+      <version>1.14.2</version>
     </dependency>
     <dependency>
       <groupId>org.javassist</groupId>
