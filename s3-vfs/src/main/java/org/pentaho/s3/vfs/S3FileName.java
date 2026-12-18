@@ -2,16 +2,17 @@
  *
  * Pentaho
  *
- * Copyright (C) 2024 by Hitachi Vantara, LLC : http://www.pentaho.com
+ * Copyright (C) 2024 - 2026 by Pentaho Canada Inc. : http://www.pentaho.com
  *
  * Use of this software is governed by the Business Source License included
  * in the LICENSE.TXT file.
  *
- * Change Date: 2028-08-13
+ * Change Date: 2030-06-15
  ******************************************************************************/
 
 package org.pentaho.s3.vfs;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.vfs2.FileName;
 import org.apache.commons.vfs2.FileType;
 import org.apache.commons.vfs2.provider.AbstractFileName;
@@ -35,7 +36,7 @@ public class S3FileName extends AbstractFileName {
   }
 
   public S3FileName( String scheme, String bucketId, String path, FileType type ) {
-    super( scheme, path, type );
+    super( scheme, StringUtils.prependIfMissing( path, DELIMITER ), type );
 
     this.bucketId = bucketId;
 

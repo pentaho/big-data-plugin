@@ -34,8 +34,9 @@
       <version>${project.version}</version>
     </dependency>
     <dependency>
-      <groupId>com.amazonaws</groupId>
-      <artifactId>aws-java-sdk-iam</artifactId>
+      <groupId>pentaho</groupId>
+      <artifactId>pentaho-s3-file-output</artifactId>
+      <version>${project.version}</version>
     </dependency>
   </dependencies>
   <build>
