@@ -92,7 +92,7 @@ import java.util.Set;
  * @author Mark Hall (mhall{[at]}pentaho{[dot]}com)
  */
 @PluginDialog( id = "HBaseInput", image = "HB.svg", pluginType = PluginDialog.PluginType.JOBENTRY,
-  documentationUrl = "Products/HBase_Input" )
+  documentationUrl = "pdi-transformation-steps-reference-overview/hbase-input-cp-main-page" )
 public class HBaseInputDialog extends BaseStepDialog implements StepDialogInterface, ConfigurationProducer {
 
   /** various UI bits and pieces for the dialog */

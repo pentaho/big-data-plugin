@@ -82,7 +82,7 @@ import java.util.Set;
  * @author Mark Hall (mhall{[at]}pentaho{[dot]}com)
  */
 @PluginDialog( id = "HBaseOutput", image = "HBO.svg", pluginType = PluginDialog.PluginType.JOBENTRY,
-  documentationUrl = "Products/HBase_Output" )
+  documentationUrl = "pdi-transformation-steps-reference-overview/hbase-output" )
 public class HBaseOutputDialog extends BaseStepDialog implements StepDialogInterface, ConfigurationProducer,
   FieldProducer {
 
