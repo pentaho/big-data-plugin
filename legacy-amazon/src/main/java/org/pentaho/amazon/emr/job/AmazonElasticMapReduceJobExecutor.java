@@ -53,7 +53,7 @@ import org.w3c.dom.Node;
 @JobEntry( id = "EMRJobExecutorPlugin", image = "EMR.svg", name = "EMRJobExecutorPlugin.Name",
   description = "EMRJobExecutorPlugin.Description",
   categoryDescription = "i18n:org.pentaho.di.job:JobCategory.Category.BigData",
-  documentationUrl = "pdia-data-integration/pdi-job-entries-reference-overview/amazon-emr-job-executor",
+  documentationUrl = "pdia-data-integration/10.2-data-integration/pdi-job-entries-reference-overview/amazon-emr-job-executor",
   i18nPackageName = "org.pentaho.amazon.emr.job" )
 public class AmazonElasticMapReduceJobExecutor extends AbstractAmazonJobExecutor {
 

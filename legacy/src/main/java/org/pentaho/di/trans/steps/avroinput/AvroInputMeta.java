@@ -74,7 +74,7 @@ import org.w3c.dom.Node;
 @Step( id = "AvroInput", image = "ui/images/deprecated.svg", name = "AvroInput.Name",
     description = "AvroInput.Description",
     categoryDescription = "i18n:org.pentaho.di.trans.step:BaseStep.Category.Deprecated",
-    documentationUrl = "pdia-data-integration/pdi-transformation-steps-reference-overview/avro-input",
+    documentationUrl = "pdia-data-integration/10.2-data-integration/pdi-transformation-steps-reference-overview/avro-input",
     i18nPackageName = "org.pentaho.di.trans.steps.avroinput",
     suggestion = "AvroInput.SuggestedStep" )
 @InjectionSupported( localizationPrefix = "AvroInput.Injection.", groups = { "AVRO_FIELDS", "LOOKUP_FIELDS" } )

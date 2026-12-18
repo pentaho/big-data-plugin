@@ -69,7 +69,7 @@ import java.util.List;
  */
 @Step( id = "HBaseOutput", image = "HBO.svg", name = "HBaseOutput.Name", description = "HBaseOutput.Description",
   categoryDescription = "i18n:org.pentaho.di.trans.step:BaseStep.Category.BigData",
-  documentationUrl = "pdia-data-integration/pdi-transformation-steps-reference-overview/hbase-output",
+  documentationUrl = "pdia-data-integration/10.2-data-integration/pdi-transformation-steps-reference-overview/hbase-output",
   i18nPackageName = "org.pentaho.di.trans.steps.hbaseoutput" )
 @InjectionSupported( localizationPrefix = "HBaseOutput.Injection.", groups = { "MAPPING" } )
 public class HBaseOutputMeta extends BaseStepMeta implements StepMetaInterface {

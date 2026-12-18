@@ -39,7 +39,7 @@ import org.w3c.dom.Node;
 
 @Step( id = "S3FileOutputPlugin", image = "ui/images/deprecated.svg", name = "S3FileOutput.Name",
     description = "S3FileOutput.Description",
-    documentationUrl = "pdi-transformation-steps-reference-overview/s3-file-output-cp",
+    documentationUrl = "pdia-data-integration/10.2-data-integration/pdi-transformation-steps-reference-overview/s3-file-output-cp",
     categoryDescription = "i18n:org.pentaho.di.trans.step:BaseStep.Category.Deprecated",
     i18nPackageName = "org.pentaho.amazon.s3.fileoutput", suggestion = "S3FileOutput.Deprecation.Suggestion" )
 @InjectionSupported( localizationPrefix = "S3FileOutput.Injection.", groups = { "OUTPUT_FIELDS" } )
