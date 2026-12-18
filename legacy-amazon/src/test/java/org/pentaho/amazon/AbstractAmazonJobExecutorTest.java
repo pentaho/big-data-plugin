@@ -23,6 +23,7 @@ import org.junit.rules.TemporaryFolder;
 import org.junit.runner.RunWith;
 import org.mockito.junit.MockitoJUnitRunner;
 import org.pentaho.amazon.hive.job.AmazonHiveJobExecutor;
+import org.pentaho.amazon.s3.S3FileSystemBootstrap;
 import org.pentaho.di.core.vfs.KettleVFS;
 import org.pentaho.di.junit.rules.RestorePDIEngineEnvironment;
 
@@ -52,6 +53,8 @@ public class AbstractAmazonJobExecutorTest {
 
   @Before
   public void setUp() throws Exception {
+    // register s3://
+    new S3FileSystemBootstrap().onEnvironmentInit();
     jobExecutor = spy( new AmazonHiveJobExecutor() );
     stagingFolder = temporaryFolder.newFolder( "emr" );
     stagingFile = temporaryFolder.newFile( stagingFolder.getName() + "/hive.q" );

@@ -30,15 +30,14 @@
     <pdi.version>10.2.0.0-SNAPSHOT</pdi.version>
     <encryption-support.version>10.2.0.0-SNAPSHOT</encryption-support.version>
 
+    <!-- JUnit 5 needs a provider the parent is too old to supply -->
+    <maven-surefire-plugin.version>3.5.4</maven-surefire-plugin.version>
+
+    <!-- The parent's 0.8.8 carries an ASM that stops at Java 18 -->
+    <jacoco-maven-plugin.version>0.8.13</jacoco-maven-plugin.version>
+
     <!-- License Configuration -->
     <license.licenseName>apache_v2</license.licenseName>
-
-    <!-- Third-party dependencies -->
-    <slf4j-api.version>1.7.7</slf4j-api.version>
-
-    <!-- Test dependencies -->
-    <junit.version>4.12</junit.version>
-    <mockito.version>3.12.4</mockito.version>
   </properties>
 
   <scm>
@@ -84,13 +83,20 @@
       </exclusions>
     </dependency>
     <dependency>
-      <groupId>com.amazonaws</groupId>
-      <artifactId>aws-java-sdk-core</artifactId>
+      <groupId>software.amazon.awssdk</groupId>
+      <artifactId>s3</artifactId>
       <scope>compile</scope>
     </dependency>
+    <!-- the async HTTP implementation; chosen explicitly so custom trust and key managers can be installed -->
     <dependency>
-      <groupId>com.amazonaws</groupId>
-      <artifactId>aws-java-sdk-s3</artifactId>
+      <groupId>software.amazon.awssdk</groupId>
+      <artifactId>netty-nio-client</artifactId>
+      <scope>compile</scope>
+    </dependency>
+    <!-- the sync HTTP implementation; chosen explicitly so a custom SSLContext can be installed -->
+    <dependency>
+      <groupId>software.amazon.awssdk</groupId>
+      <artifactId>apache-client</artifactId>
       <scope>compile</scope>
     </dependency>
     <dependency>
@@ -119,12 +125,6 @@
     </dependency>
     <dependency>
       <groupId>org.pentaho</groupId>
-      <artifactId>shim-api-core</artifactId>
-      <version>${pentaho-hadoop-shims.version}</version>
-      <scope>provided</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.pentaho</groupId>
       <artifactId>shim-api</artifactId>
       <version>${pentaho-hadoop-shims.version}</version>
       <scope>provided</scope>
@@ -143,16 +143,13 @@
 
     <!-- Test dependencies -->
     <dependency>
-      <groupId>pentaho-kettle</groupId>
-      <artifactId>kettle-engine</artifactId>
-      <version>${pdi.version}</version>
-      <classifier>tests</classifier>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-api</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>${junit.version}</version>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-engine</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -161,30 +158,20 @@
       <version>${mockito.version}</version>
       <scope>test</scope>
     </dependency>
-    <dependency>
-      <groupId>org.mockito</groupId>
-      <artifactId>mockito-inline</artifactId>
-      <version>${mockito.version}</version>
-      <scope>test</scope>
-    </dependency>
+    <!-- carries kettle-password-encoder-plugins.xml, needed to initialise Encr in tests -->
     <dependency>
       <groupId>pentaho-kettle</groupId>
       <artifactId>kettle-core</artifactId>
       <version>${pdi.version}</version>
-      <classifier>tests</classifier>
+      <type>test-jar</type>
       <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.slf4j</groupId>
-      <artifactId>slf4j-simple</artifactId>
-      <version>${slf4j-api.version}</version>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.awaitility</groupId>
-      <artifactId>awaitility</artifactId>
-      <version>4.3.0</version>
-      <scope>test</scope>
+      <exclusions>
+        <!-- everything it needs already comes from the compile-scoped kettle-core -->
+        <exclusion>
+          <groupId>*</groupId>
+          <artifactId>*</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
   </dependencies>
 </project>
