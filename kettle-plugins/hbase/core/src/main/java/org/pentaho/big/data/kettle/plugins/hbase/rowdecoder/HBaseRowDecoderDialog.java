@@ -65,7 +65,7 @@ import java.util.List;
  * @author Mark Hall (mhall{[at]}pentaho{[dot]}com)
  */
 @PluginDialog( id = "HBaseRowDecoder", image = "HBRD.svg", pluginType = PluginDialog.PluginType.JOBENTRY,
-  documentationUrl = "Products/HBase_Row_Decoder" )
+  documentationUrl = "pdi-transformation-steps-reference-overview/hbase-row-decoder-pdi" )
 public class HBaseRowDecoderDialog extends BaseStepDialog implements StepDialogInterface {
 
   private static final Class<?> PKG = HBaseRowDecoderMeta.class;
