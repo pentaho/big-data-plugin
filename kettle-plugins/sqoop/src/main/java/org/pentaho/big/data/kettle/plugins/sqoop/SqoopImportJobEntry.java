@@ -28,7 +28,7 @@ import java.util.Properties;
 @JobEntry( id = "SqoopImport", name = "Sqoop.Import.PluginName", description = "Sqoop.Import.PluginDescription",
     categoryDescription = "i18n:org.pentaho.di.job:JobCategory.Category.BigData", image = "sqoop-import.svg",
     i18nPackageName = "org.pentaho.di.job.entries.sqoop", version = "1",
-    documentationUrl = "pdia-data-integration/pdi-job-entries-reference-overview/sqoop-import-job" )
+    documentationUrl = "pdia-data-integration/10.2-data-integration/pdi-job-entries-reference-overview/sqoop-import-job" )
 public class SqoopImportJobEntry extends AbstractSqoopJobEntry<SqoopImportConfig> {
 
   public SqoopImportJobEntry( NamedClusterService namedClusterService,
